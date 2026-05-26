@@ -17,7 +17,9 @@ public class SecurityFilter {
         return http.csrf(csrf -> csrf.disable())
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.GET, "/livros").permitAll())
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.GET, "/livros").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/livros").permitAll())
                 .build();
     }
 }
