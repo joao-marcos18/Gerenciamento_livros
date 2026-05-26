@@ -2,13 +2,16 @@ package com.example.demo.services;
 
 import java.util.List;
 
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.models.LivroModel;
 import com.example.demo.repositories.LivroRepository;
 
 @Service
-public class LivroService {
+public class LivroService implements UserDetailsService {
 
     private final LivroRepository livroRepository;
 
@@ -30,5 +33,10 @@ public class LivroService {
 
     public void deletarLivro(Long id) {
         livroRepository.deleteById(id);
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String login) throws UsernameNotFoundException {
+        return livroRepository.findByLogin(login);
     }
 }

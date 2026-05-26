@@ -1,5 +1,6 @@
 package com.example.demo.models;
 
+import com.example.demo.enums.LivroEnum;
 import jakarta.persistence.*;
 
 @Entity(name = "Livro")
@@ -18,6 +19,12 @@ public class LivroModel {
 
     @Column(name = "ano_publicacao")
     private Integer anoPublicacao;
+
+    private String login;
+
+    private String senha;
+
+    private LivroEnum role;
 
     public LivroModel() {
     }
@@ -59,5 +66,21 @@ public class LivroModel {
 
     public void setAnoPublicacao(Integer anoPublicacao) {
         this.anoPublicacao = anoPublicacao;
+    }
+
+    public String getLogin() {
+        return login;
+    }
+
+    public void setLogin(String login) {
+        this.login = login;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
     }
 }

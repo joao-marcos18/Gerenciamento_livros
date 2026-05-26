@@ -19,7 +19,10 @@ public class SecurityFilter {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/livros").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/livros").permitAll())
+                        .requestMatchers(HttpMethod.DELETE, "/livros/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/livros").permitAll()
+                        .requestMatchers(HttpMethod.PUT, "livros").permitAll()
+                )
                 .build();
     }
 }
